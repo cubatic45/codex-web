@@ -1,0 +1,6 @@
+--- a/webview/index.html
++++ b/webview/index.html
+@@ -241,2 +241,3 @@
++    <script defer src="/local-upload.js?v=2"></script>
+   </body>
+ </html>
