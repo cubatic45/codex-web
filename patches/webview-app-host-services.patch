@@ -5,10 +5,10 @@
        ((0, p.x_)(),
          (0, eO.setAppHost)((0, eP.o)(ew)),
 -        (0, eO.setAppServices)(await eO.appHost.services),
-+        (0, eO.setAppServices)({
++        (0, eO.setAppServices)(window.__ELECTRON_SHIM__.wrapServices({
 +          ...(await eO.appHost.services),
 +          ...window.__ELECTRON_SHIM__?.services,
-+        }),
++        })),
          null != (e = eO.appServices.applicationMenu) &&
            (window.showNativeContextMenu = async (t, n) => {
              let r = { stack: [], error: void 0, hasError: !1 };
