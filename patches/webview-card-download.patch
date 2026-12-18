@@ -1,0 +1,46 @@
+--- a/webview/assets/async/259106.14fa6522f1.js
++++ b/webview/assets/async/259106.14fa6522f1.js
+@@ -1568,7 +1568,7 @@
+               openInSidePanel: !0,
+               path: eu,
+               children: (0, l.jsxs)("div", {
+-                className: "group/resource-card relative",
++                className: "group/resource-card relative flex items-center",
+                 children: [
+                   (0, l.jsx)(A.dQ, {
+                     "aria-label": tl,
+@@ -1578,7 +1578,33 @@
+                       onClick: e7,
+                     }),
+                   }),
+-                  C,
++                  (0, l.jsx)("div", {
++                    className: "min-w-0 flex-1",
++                    children: C,
++                  }),
++                  (0, l.jsx)("button", {
++                    type: "button",
++                    className: "relative z-10 me-3 shrink-0 rounded-lg border border-default px-3 py-1.5 text-sm font-medium hover:bg-secondary-ghost-hover disabled:opacity-50",
++                    "aria-label": "下载 " + eH,
++                    title: "下载到本机",
++                    onClick: async (event) => {
++                      event.stopPropagation();
++                      const button = event.currentTarget;
++                      button.disabled = true;
++                      try {
++                        await ep.appServices.workspaceFiles.saveCopy({
++                          hostId: H,
++                          path: eV,
++                          fileName: eH,
++                        });
++                      } catch {
++                        // The browser saveCopy wrapper displays the error.
++                      } finally {
++                        button.disabled = false;
++                      }
++                    },
++                    children: "下载",
++                  }),
+                 ],
+               }),
+             }),
